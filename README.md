@@ -33,3 +33,6 @@ To explore the code and run the experiments locally, clone this repository to yo
 `git clone https://github.com/shiview/BackendDev.git`
 
 Navigate into either the `Backend Lab` or `Backend Theory` directories to find specific instructions and source code for the individual experiments and unit demonstrations.
+## PBL Assignment
+[CMS Blog with Docker and CI/CD](https://github.com/shiview/cms-blog-devops)
+
