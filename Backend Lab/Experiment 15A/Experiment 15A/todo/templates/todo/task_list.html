@@ -1,0 +1,85 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}My Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-intro">
+    <div>
+        <h1>Good day! 👋</h1>
+        <p>Here's an overview of what you need to get done.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon purple">▦</div>
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-number">{{ tasks|length }}</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div class="stat-label">Completed</div>
+        <div class="stat-number">
+            {{ tasks|dictsort:"completed"|length }}
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <div class="stat-label">Your Workspace</div>
+        <div class="stat-number">Today</div>
+    </div>
+</div>
+
+<div class="task-panel">
+    <div class="task-panel-header">
+        <div>
+            <h2>Your task list</h2>
+            <p>Manage and track your daily activities.</p>
+        </div>
+
+        <a href="{% url 'add_task' %}" class="top-add">+ Add Task</a>
+    </div>
+
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-item">
+            <div class="task-main">
+                <div class="task-status {% if task.completed %}done{% endif %}">
+                    {% if task.completed %}✓{% else %}○{% endif %}
+                </div>
+
+                <div class="task-info">
+                    <span class="task-title {% if task.completed %}completed{% endif %}">
+                        {{ task.title }}
+                    </span>
+
+                    <span class="task-badge {% if task.completed %}badge-done{% else %}badge-pending{% endif %}">
+                        {% if task.completed %}Completed{% else %}In progress{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="task-actions">
+                <a href="{% url 'toggle_task' task.id %}" class="action-btn complete-action">
+                    {% if task.completed %}Undo{% else %}Complete{% endif %}
+                </a>
+
+                <a href="{% url 'delete_task' task.id %}" class="action-btn delete-action">
+                    Delete
+                </a>
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h3>Nothing on your list yet</h3>
+            <p>Start by adding your first task and get productive.</p>
+            <a href="{% url 'add_task' %}" class="top-add">Create your first task</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

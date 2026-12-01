@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskFlow{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <span>TaskFlow</span>
+            </div>
+
+            <p class="sidebar-label">MENU</p>
+
+            <a href="{% url 'task_list' %}" class="nav-link active">
+                <span>▦</span> My Tasks
+            </a>
+
+            <a href="{% url 'add_task' %}" class="nav-link">
+                <span>＋</span> Add New Task
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <div class="note-icon">✦</div>
+                    <h4>Stay productive</h4>
+                    <p>Small steps every day lead to big results.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">WORKSPACE</p>
+                    <h2>My Tasks</h2>
+                </div>
+                <a href="{% url 'add_task' %}" class="top-add">+ New Task</a>
+            </header>
+
+            <section class="content-area">
+                {% block content %}
+                {% endblock %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>
